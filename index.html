@@ -83,7 +83,7 @@ if(on&&!yt){yt=document.createElement('iframe');yt.src='https://www.youtube.com/
 $('music').textContent=on?'⏸ الموسيقى':'▶ الموسيقى';
 }
 $('music').onclick=()=>play(!yt);
-  $('music').onclick=()=>{if(yt){yt.remove();yt=null;$('music').textContent='▶ الموسيقى';}else play(true);};
+  $('music').onclick=()=>{if(yt){yt.remove();yt=null;$('music').textContent='▶ الموسيقى';}else play(true);};}
 function unlock(){
 const d=$('pass').value.replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/\D/g,'');
 if(d!=='15122026'){$('err').textContent='كلمة السر مش مظبوطة، حاولي تاني ❤️';return}
