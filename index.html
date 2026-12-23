@@ -8,7 +8,7 @@
 :root{color-scheme:dark;--pink:#ff9ec4;--gold:#ffd77d;--text:#fff4f8}
 *{box-sizing:border-box}
 body{margin:0;color:var(--text);background:#1b1038 radial-gradient(ellipse at 50% 100%,#7a3566 0,#2b1a4a 50%,#120c2b 100%) fixed;font-family:Tahoma,Arial,sans-serif;text-align:center}
-main{max-width:440px;margin:auto;padding:24px 18px 190px;min-height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+main{max-width:440px;margin:auto;padding:24px 18px 90px;min-height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
 section{width:100%;animation:in 1s ease}[hidden]{display:none!important}
 @keyframes in{from{opacity:0;transform:translateY(18px)}}
 @keyframes beat{50%{transform:scale(1.12)}}
@@ -23,8 +23,7 @@ text.lit{fill:var(--gold);filter:drop-shadow(0 0 3px #ffd77d)}
 line{stroke:var(--gold);stroke-width:.6;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .7s}line.lit{stroke-dashoffset:0}
 polygon{fill:#ff5c9a;opacity:0;transition:opacity 1.5s}.full polygon{opacity:.35}.full{filter:drop-shadow(0 0 8px #ff6fa8)}
 #msg{min-height:80px;animation:in .8s}
-#music{position:fixed;left:16px;bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:10px 18px;z-index:5}
-#player{position:fixed;left:16px;bottom:70px;width:220px;height:124px;border:0;border-radius:14px;z-index:5}
+#music{position:fixed;left:16px;bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:10px 18px}
 </style>
 </head>
 <body>
@@ -50,6 +49,7 @@ polygon{fill:#ff5c9a;opacity:0;transition:opacity 1.5s}.full polygon{opacity:.35
 </section>
 </main>
 <button id="music" hidden>⏸ الموسيقى</button>
+<audio id="song" src="song.mp3" preload="auto" loop></audio>
 <script>
 const $=i=>document.getElementById(i);
 const M=['أول مرة اتكلمنا، ماكنتش أعرف إنك هتبقي يومي كله','ضحكتك بتصلّح أي يوم وحش','بحب إنك فاكرة تفاصيلي الصغيرة','حتى سكوتنا سوا حلو','إنتِ أول حد عايز أحكيله','معاكي بحس إني في بيتي','خناقاتنا بتخلص، وإحنا لأ','لسه بفرح لما اسمك يظهر على موبايلي','عايز أعمل معاكي ذكريات أكتر','ولو الزمن رجع، هختارك تاني'];
@@ -67,21 +67,13 @@ const m=$('msg');m.textContent=M[n];m.style.animation='none';m.offsetWidth;m.sty
 if(n==9){L[9].classList.add('lit');sky.classList.add('full');$('next').hidden=true;$('end').hidden=false}}
 $('next').onclick=()=>{if(n<9){n++;show()}};
 document.querySelectorAll('.yes').forEach(b=>b.onclick=()=>$('reply').textContent='كل سنة وإحنا سوا ❤️');
-let yt=null;
+const song=$('song');
 function play(on){
-if(on&&!yt){
-yt=document.createElement('iframe');
-yt.id='player';
-yt.src='https://www.youtube.com/embed/hVVoDGnEFvk?start=28&autoplay=1&playsinline=1&loop=1&playlist=hVVoDGnEFvk';
-yt.allow='autoplay; encrypted-media';
-yt.allowFullscreen=true;
-document.body.appendChild(yt);
-}else if(!on&&yt){
-yt.remove();yt=null;
-}
+if(on){if(song.currentTime<28)song.currentTime=28;song.play().catch(()=>{})}
+else song.pause();
 $('music').textContent=on?'⏸ الموسيقى':'▶ الموسيقى';
 }
-$('music').onclick=()=>play(!yt);
+$('music').onclick=()=>play(song.paused);
 function unlock(){
 const d=$('pass').value.replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/\D/g,'');
 if(d!=='15122026'){$('err').textContent='كلمة السر مش مظبوطة، حاولي تاني ❤️';return}
