@@ -77,7 +77,13 @@ function play(on){
 if(on){try{if(navigator.audioSession)navigator.audioSession.type='playback';ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume();timer=setInterval(note,480)}catch(e){return}}
 else{clearInterval(timer);timer=0}
 $('music').textContent=on?'⏸ الموسيقى':'▶ الموسيقى'}
-$('music').onclick=()=>play(!timer);
+$('music').onclick=()=>play(!timer);let yt=null;
+function play(on){
+if(on&&!yt){yt=document.createElement('iframe');yt.src='https://www.youtube.com/embed/hVVoDGnEFvk?start=28&autoplay=1&loop=1&playlist=hVVoDelse if(yt){yt.remove();yt=null;}else if(yt){yt.remove();yt=null;}
+$('music').textContent=on?'⏸ الموسيقى':'▶ الموسيقى';
+}
+$('music').onclick=()=>play(!yt);
+  $('music').onclick=()=>{if(yt){yt.remove();yt=null;$('music').textContent='▶ الموسيقى';}else play(true);};
 function unlock(){
 const d=$('pass').value.replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/\D/g,'');
 if(d!=='15122026'){$('err').textContent='كلمة السر مش مظبوطة، حاولي تاني ❤️';return}
